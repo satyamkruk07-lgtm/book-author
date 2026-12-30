@@ -1,0 +1,283 @@
+.root {
+  --eh-bg: transparent;
+  --eh-ink: #1e1b17;
+  --eh-ink-soft: #3a342c;
+  --eh-ink-muted: #665d51;
+  --eh-bronze: #8c6a43;
+  --eh-bronze-deep: #6b4e2e;
+  --eh-gold: #b6945b;
+  --eh-rule: rgba(30, 27, 23, 0.14);
+  --eh-accent-rule: rgba(140, 106, 67, 0.72);
+  --eh-align: left;
+  --eh-justify: flex-start;
+
+  position: relative;
+  width: 100%;
+  color: var(--eh-ink);
+  background-color: var(--eh-bg);
+  text-align: var(--eh-align);
+}
+
+.themeIvory {
+  --eh-bg: transparent;
+  --eh-ink: #1e1b17;
+  --eh-ink-soft: #3a342c;
+  --eh-ink-muted: #665d51;
+  --eh-bronze: #8c6a43;
+  --eh-bronze-deep: #6b4e2e;
+  --eh-gold: #b6945b;
+  --eh-rule: rgba(30, 27, 23, 0.14);
+  --eh-accent-rule: rgba(140, 106, 67, 0.78);
+}
+
+.themeObsidian {
+  --eh-bg: transparent;
+  --eh-ink: #f1e8d7;
+  --eh-ink-soft: #d7ccb8;
+  --eh-ink-muted: #b0a38e;
+  --eh-bronze: #b6945b;
+  --eh-bronze-deep: #d4ba89;
+  --eh-gold: #d4ba89;
+  --eh-rule: rgba(241, 232, 215, 0.16);
+  --eh-accent-rule: rgba(182, 148, 91, 0.78);
+}
+
+.alignLeft {
+  --eh-align: left;
+  --eh-justify: flex-start;
+}
+
+.alignCenter {
+  --eh-align: center;
+  --eh-justify: center;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--eh-justify);
+  width: 100%;
+}
+
+/* Hairline dividers with bronze accent segment */
+.ruleTrack {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background-color: var(--eh-rule);
+  overflow: hidden;
+}
+
+.ruleTop {
+  margin-bottom: clamp(1.25rem, 2.4vw, 2rem);
+}
+
+.ruleBottom {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.ruleAccent {
+  --eh-accent-w: clamp(48px, 8vw, 96px);
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: var(--eh-accent-w);
+  background: linear-gradient(90deg, var(--eh-accent-rule), var(--eh-gold));
+  transform-origin: left center;
+}
+
+.alignCenter .ruleAccent {
+  left: calc(50% - var(--eh-accent-w) / 2);
+  transform-origin: center center;
+}
+
+/* Eyebrow & catalog metadata row */
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  width: 100%;
+  margin-bottom: clamp(0.9rem, 1.8vw, 1.35rem);
+}
+
+.alignCenter .metaRow {
+  justify-content: center;
+  gap: 0.65rem 1.25rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  color: var(--eh-bronze);
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+  font-size: clamp(0.625rem, 0.72vw, 0.72rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.eyebrowDash {
+  display: inline-block;
+  width: 1.75rem;
+  height: 1px;
+  background-color: var(--eh-bronze);
+  opacity: 0.72;
+  flex-shrink: 0;
+}
+
+.catalogTag {
+  margin: 0;
+  color: var(--eh-ink-muted);
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+  font-size: clamp(0.625rem, 0.68vw, 0.6875rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.metaSeparator {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background-color: var(--eh-gold);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+/* Main serif heading */
+.heading {
+  margin: 0;
+  max-width: 18ch;
+  color: var(--eh-ink);
+  font-family: var(--font-newsreader), "Iowan Old Style", "Palatino Linotype",
+    Palatino, Georgia, serif;
+  font-weight: 400;
+  font-optical-sizing: auto;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.alignCenter .heading {
+  margin-inline: auto;
+}
+
+.sizeDisplay .heading {
+  font-size: clamp(2.5rem, 6vw, 5.25rem);
+  line-height: 1.01;
+}
+
+.sizeSection .heading {
+  font-size: clamp(2rem, 4.4vw, 3.75rem);
+  line-height: 1.05;
+}
+
+.sizeCompact .heading {
+  font-size: clamp(1.625rem, 2.8vw, 2.35rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Line mask container for crisp GSAP reveal */
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.lineText {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.lineItalic {
+  font-style: italic;
+}
+
+.lineAccent {
+  color: var(--eh-bronze-deep);
+}
+
+/* Subtitle & description */
+.subtitle {
+  margin: clamp(0.9rem, 1.8vw, 1.35rem) 0 0;
+  max-width: 44ch;
+  color: var(--eh-ink-soft);
+  font-family: var(--font-newsreader), "Iowan Old Style", "Palatino Linotype",
+    Palatino, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.38;
+  letter-spacing: -0.005em;
+}
+
+.sizeDisplay .subtitle {
+  font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+}
+
+.sizeSection .subtitle {
+  font-size: clamp(1.0625rem, 1.35vw, 1.3rem);
+}
+
+.sizeCompact .subtitle {
+  font-size: clamp(0.98rem, 1.1vw, 1.1rem);
+}
+
+.description {
+  margin: clamp(0.9rem, 1.7vw, 1.25rem) 0 0;
+  max-width: 60ch;
+  color: var(--eh-ink-soft);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Helvetica, Arial, sans-serif;
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.72;
+}
+
+.sizeCompact .description {
+  font-size: clamp(0.875rem, 0.95vw, 0.95rem);
+  line-height: 1.66;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .heading {
+    max-width: 22ch;
+  }
+
+  .metaRow {
+    gap: 0.5rem 1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .metaRow {
+    flex-direction: column;
+    align-items: var(--eh-justify);
+    gap: 0.45rem;
+  }
+
+  .metaSeparator {
+    display: none;
+  }
+
+  .eyebrowDash {
+    width: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lineText {
+    will-change: auto;
+  }
+}
