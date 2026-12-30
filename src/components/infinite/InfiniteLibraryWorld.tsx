@@ -15,10 +15,13 @@ import {
 import * as THREE from "three";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import {
-  CONTACT_PLACEHOLDER_CHANNELS,
-  EDITORIAL_GROUPS,
-  ETHICS_SECTIONS,
+  ABOUT_CONTENT,
+  CONTACT_CHANNELS,
+  EDITORIAL_TEAM,
+  ETHICS_ARCHIVE_CONTENT,
+  MANAGEMENT_LEADERSHIP,
   PUBLISHING_CHAMBERS,
+  PUBLISHING_HOUSE_META,
   RESEARCH_WINGS,
 } from "@/src/lib/infinite-library/content";
 import {
@@ -91,35 +94,49 @@ function NonWebGLFallback({
       </div>
 
       <section className={styles.fallbackSection}>
+        <h2 className={styles.cardTitle}>About Us &amp; Founder&apos;s Message</h2>
+        <p className={styles.cardCopy}>{ABOUT_CONTENT.intro}</p>
+        <p className={styles.cardCopy}>
+          <strong>Vision:</strong> {ABOUT_CONTENT.vision} <strong>Mission:</strong>{" "}
+          {ABOUT_CONTENT.mission}
+        </p>
+        <p className={styles.cardCopy}>
+          {ABOUT_CONTENT.foundersMessageQuote} — {ABOUT_CONTENT.founderSignoff}
+        </p>
+      </section>
+
+      <section className={styles.fallbackSection}>
         <h2 className={styles.cardTitle}>Eight Research Wings</h2>
         <div className={styles.miniGrid}>
           {RESEARCH_WINGS.map((w) => (
             <div key={w.id} className={styles.miniBlock}>
               <strong>{w.name}</strong>
-              <span>{w.summary}</span>
+              <span>{w.topics}</span>
             </div>
           ))}
         </div>
       </section>
 
       <section className={styles.fallbackSection}>
-        <h2 className={styles.cardTitle}>Editorial Floor (Awaiting Approved Client Record)</h2>
+        <h2 className={styles.cardTitle}>Management &amp; Editorial Team</h2>
         <div className={styles.miniGrid}>
-          {EDITORIAL_GROUPS.map((g) => (
-            <div key={g.id} className={styles.miniBlock}>
-              <strong>{g.roleGroup}</strong>
-              <span>{g.description}</span>
+          {[...MANAGEMENT_LEADERSHIP, ...EDITORIAL_TEAM].map((m) => (
+            <div key={m.id} className={styles.miniBlock}>
+              <strong>{m.name}</strong>
+              <span>
+                {m.role} · {m.affiliation}
+              </span>
             </div>
           ))}
         </div>
       </section>
 
       <section className={styles.fallbackSection}>
-        <h2 className={styles.cardTitle}>Seven Publishing Chambers</h2>
+        <h2 className={styles.cardTitle}>Seven Publishing Stages</h2>
         <ol className={styles.checkList}>
           {PUBLISHING_CHAMBERS.map((c) => (
             <li key={c.id}>
-              <strong>{c.title}:</strong> {c.summary}
+              <strong>{c.title}:</strong> {c.expectation}
             </li>
           ))}
         </ol>
@@ -131,24 +148,32 @@ function NonWebGLFallback({
       </section>
 
       <section className={styles.fallbackSection}>
-        <h2 className={styles.cardTitle}>Publication Ethics &amp; Guidelines</h2>
+        <h2 className={styles.cardTitle}>Publication Ethics &amp; FAQs</h2>
         <div className={styles.miniGrid}>
-          {ETHICS_SECTIONS.map((e) => (
+          {ETHICS_ARCHIVE_CONTENT.policies.map((e) => (
             <div key={e.id} className={styles.miniBlock}>
               <strong>{e.title}</strong>
-              <span>{e.summary}</span>
+              <span>{e.body}</span>
+            </div>
+          ))}
+        </div>
+        <div className={styles.miniGrid}>
+          {ETHICS_ARCHIVE_CONTENT.faqs.map((f) => (
+            <div key={f.id} className={styles.miniBlock}>
+              <strong>{f.question}</strong>
+              <span>{f.answer}</span>
             </div>
           ))}
         </div>
       </section>
 
       <section className={styles.fallbackSection}>
-        <h2 className={styles.cardTitle}>Every Great Idea Deserves To Be Published.</h2>
+        <h2 className={styles.cardTitle}>{PUBLISHING_HOUSE_META.heroHeading}</h2>
         <div className={styles.contactGrid}>
-          {CONTACT_PLACEHOLDER_CHANNELS.map((c) => (
+          {CONTACT_CHANNELS.map((c) => (
             <div key={c.id} className={styles.miniBlock}>
               <strong>{c.label}</strong>
-              <span>{c.value}</span>
+              <span>{c.placeholder}</span>
             </div>
           ))}
         </div>
@@ -376,8 +401,11 @@ export function InfiniteLibraryWorld() {
         </nav>
       ) : null}
 
-      {/* Right-hand 10-zone quick-jump rail */}
-      <aside className={styles.zoneRail} aria-label="Library zone progress">
+      {/* Right-hand 10-zone quick-jump rail (hidden cleanly while inspect drawer is open) */}
+      <aside
+        className={selectedVolumeId ? styles.zoneRailHidden : styles.zoneRail}
+        aria-label="Library zone progress"
+      >
         {INFINITE_ZONES.map((z) => {
           const isActive = z.index === activeZoneIndex;
           return (

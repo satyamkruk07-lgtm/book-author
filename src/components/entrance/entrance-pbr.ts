@@ -26,8 +26,8 @@ function configureMap(
 }
 
 /**
- * Loads a photographed Poly Haven CC0 1K PBR texture set from local `/public`.
- * Zero external requests.
+ * Loads optimized CC0 1K WebP PBR derivatives from `/assets/library-opt/textures/`
+ * while leaving original JPG sets in `/assets/library/` untouched.
  */
 export function loadLocalPBRSet(
   id:
@@ -38,11 +38,11 @@ export function loadLocalPBRSet(
   repeatX = 2,
   repeatY = 2,
 ): LoadedPBRSet {
-  const base = `/assets/library/textures/${id}`;
-  const map = configureMap(TEXTURE_LOADER.load(`${base}/albedo.jpg`), true, repeatX, repeatY);
-  const normalMap = configureMap(TEXTURE_LOADER.load(`${base}/normal.jpg`), false, repeatX, repeatY);
-  const roughnessMap = configureMap(TEXTURE_LOADER.load(`${base}/roughness.jpg`), false, repeatX, repeatY);
-  const aoMap = configureMap(TEXTURE_LOADER.load(`${base}/ao.jpg`), false, repeatX, repeatY);
+  const base = `/assets/library-opt/textures/${id}`;
+  const map = configureMap(TEXTURE_LOADER.load(`${base}/albedo.webp`), true, repeatX, repeatY);
+  const normalMap = configureMap(TEXTURE_LOADER.load(`${base}/normal.webp`), false, repeatX, repeatY);
+  const roughnessMap = configureMap(TEXTURE_LOADER.load(`${base}/roughness.webp`), false, repeatX, repeatY);
+  const aoMap = configureMap(TEXTURE_LOADER.load(`${base}/ao.webp`), false, repeatX, repeatY);
 
   return {
     map,

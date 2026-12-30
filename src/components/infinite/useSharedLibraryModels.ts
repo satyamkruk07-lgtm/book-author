@@ -4,15 +4,15 @@ import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 
 export const SHARED_MODEL_PATHS = {
-  chandelier: "/assets/library/models/Chandelier_01/Chandelier_01.gltf",
-  cabinet: "/assets/library/models/GothicCabinet_01/GothicCabinet_01.gltf",
-  console: "/assets/library/models/ClassicConsole_01/ClassicConsole_01.gltf",
-  bust: "/assets/library/models/marble_bust_01/marble_bust_01.gltf",
-  books: "/assets/library/models/book_encyclopedia_set_01/book_encyclopedia_set_01.gltf",
-  door: "/assets/library/models/large_castle_door/large_castle_door.gltf",
-  oilLamp: "/assets/library/models/vintage_oil_lamp/vintage_oil_lamp.gltf",
-  clock: "/assets/library/models/vintage_grandfather_clock_01/vintage_grandfather_clock_01.gltf",
-  armchair: "/assets/library/models/ArmChair_01/ArmChair_01.gltf",
+  chandelier: "/assets/library-opt/models/Chandelier_01.glb",
+  cabinet: "/assets/library-opt/models/GothicCabinet_01.glb",
+  console: "/assets/library-opt/models/ClassicConsole_01.glb",
+  bust: "/assets/library-opt/models/marble_bust_01.glb",
+  books: "/assets/library-opt/models/book_encyclopedia_set_01.glb",
+  door: "/assets/library-opt/models/large_castle_door.glb",
+  oilLamp: "/assets/library-opt/models/vintage_oil_lamp.glb",
+  clock: "/assets/library-opt/models/vintage_grandfather_clock_01.glb",
+  armchair: "/assets/library-opt/models/ArmChair_01.glb",
 } as const;
 
 Object.values(SHARED_MODEL_PATHS).forEach((p) => useGLTF.preload(p));

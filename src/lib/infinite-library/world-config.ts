@@ -208,10 +208,10 @@ export const INFINITE_CAM_POS: readonly (readonly [number, number, number])[] = 
   [0.95, 2.5, -49.0],
   [-0.75, 2.5, -58.5],
   [0.0, 2.6, -65.5],
-  // Zone 04: Floating Book Gallery circular rotunda (un-cropped framing)
-  [0.0, 2.75, -70.6],
-  [0.0, 2.55, -74.2],
-  [0.25, 2.48, -76.8],
+  // Zone 04: Floating Book Gallery circular rotunda (raises lookAt so all 5 books float cleanly above bottom card)
+  [0.0, 2.95, -70.6],
+  [0.0, 2.85, -73.8],
+  [0.2, 2.82, -75.8],
   // Zone 05: Ascending grand staircase to upper Editorial Floor bridge (y = 6.5m)
   [0.0, 4.4, -85.5],
   [0.0, 8.75, -93.0],
@@ -231,10 +231,10 @@ export const INFINITE_CAM_POS: readonly (readonly [number, number, number])[] = 
   // Zone 09: Ethics Archive (graceful descent through vaulted mezzanine)
   [0.0, 6.2, -193.5],
   [0.0, 5.45, -201.5],
-  // Zone 10: Grand Reading Lounge finale (shows arched window tops + table + armchairs)
-  [0.0, 3.05, -208.5],
-  [0.0, 2.72, -210.8],
-  [0.0, 2.65, -211.6],
+  // Zone 10: Grand Reading Lounge finale (places reading table & open book clearly in center-right above compact card)
+  [-0.85, 3.25, -208.5],
+  [-0.95, 3.05, -210.8],
+  [-0.95, 3.0, -211.8],
 ];
 
 export const INFINITE_CAM_LOOK: readonly (readonly [number, number, number])[] = [
@@ -254,9 +254,9 @@ export const INFINITE_CAM_LOOK: readonly (readonly [number, number, number])[] =
   [0.45, 2.2, -68.0],
   [0.0, 2.4, -79.0],
   // Zone 04
-  [0.0, 2.35, -81.0],
-  [0.0, 2.25, -82.0],
-  [0.0, 2.3, -84.0],
+  [0.0, 2.75, -81.0],
+  [0.0, 2.65, -82.0],
+  [0.0, 2.62, -84.0],
   // Zone 05
   [0.0, 6.8, -94.0],
   [0.0, 8.6, -104.0],
@@ -277,9 +277,9 @@ export const INFINITE_CAM_LOOK: readonly (readonly [number, number, number])[] =
   [0.0, 5.4, -203.0],
   [0.0, 4.2, -212.0],
   // Zone 10
-  [0.0, 2.65, -222.5],
-  [0.0, 2.95, -226.5],
-  [0.0, 3.05, -227.5],
+  [0.25, 2.25, -222.0],
+  [0.35, 2.1, -223.5],
+  [0.35, 2.05, -224.5],
 ];
 
 export function resolveInfiniteZoneIndex(progress: number): number {

@@ -133,7 +133,7 @@ export function InfiniteLibraryScene({
 
       {/* Local CC0 Poly Haven Reading Room HDRI for physically accurate IBL */}
       <Environment
-        files="/assets/library/hdri/reading_room_1k.hdr"
+        files="/assets/library-opt/hdri/reading_room_1k.hdr"
         environmentIntensity={0.78}
       />
 

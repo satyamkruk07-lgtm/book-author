@@ -29,7 +29,7 @@ function WingSpecimenVolume({
       volumeLabel: wing.code,
       title: wing.shortLabel,
       subtitle: "Research Wing",
-      discipline: wing.focusLabel,
+      discipline: wing.topics,
       cloth: wing.cloth,
       clothDeep: "#14100d",
       foil: wing.foil,
